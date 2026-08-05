@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Media Gallery"
+description = "A media upload and admin gallery app. Users can select and upload images or videos to Supabase Storage, and admins can browse all uploaded media in a gallery view with previews and metadata."
+version = "1.0.0"
+id = "artifacts/media-gallery"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19431
+
+[services.development]
+run = "pnpm --filter @workspace/media-gallery run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/media-gallery", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/media-gallery/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19431"
+BASE_PATH = "/"

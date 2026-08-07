@@ -24,3 +24,7 @@ timeoutMs = 20000
 [userenv.shared]
 VITE_SUPABASE_ANON_KEY = "sb_publishable_Pdhhai5ZAK6WDqzyWIDTOQ_kD_USjc3"
 VITE_SUPABASE_URL = "https://jhqtejxrkpfluyuefcdn.supabase.co"
+
+[[ports]]
+localPort = 8081
+externalPort = 80

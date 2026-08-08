@@ -63,9 +63,11 @@ export default function App() {
           maxWidth: "350px",
           width: "100%"
         }}>
-          <h2 style={{ marginBottom: "10px", color: "#111827" }}>MediaVault Login</h2>
+          <h2 style={{ marginBottom: "10px", color: "#111827" }}>
+            সিক্রেট অ্যাপসে স্বাগতম
+          </h2>
           <p style={{ fontSize: "13px", color: "#6b7280", marginBottom: "20px" }}>
-            ইউজার পাসওয়ার্ড: <b>1234</b> <br /> এডমিন পাসওয়ার্ড: <b>admin123</b>
+            আপনার পাসওয়ার্ডটি দয়া করে মনে রাখবেন
           </p>
           <form onSubmit={handleLogin}>
             <input

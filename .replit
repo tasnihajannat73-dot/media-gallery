@@ -28,3 +28,6 @@ VITE_SUPABASE_URL = "https://jhqtejxrkpfluyuefcdn.supabase.co"
 [[ports]]
 localPort = 8081
 externalPort = 80
+
+[objectStorage]
+defaultBucketID = "replit-objstore-76faa196-82b5-4c6f-a8d3-a59a0a8b285b"

@@ -32,32 +32,22 @@ export function useInitializeBucket() {
   }, []);
 }
 
-export function useListMedia() {
-  return useQuery({
-    queryKey: ['media'],
-    queryFn: async () => {
-      // ১. বর্তমান ইউজার ফেচ করা
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return [];
+ export function useListMedia() {
+   return useQuery({
+     queryKey: ['media'],
+     queryFn: async () => {
+       const { data, error } = await supabase.storage
+         .from(MEDIA_BUCKET)
+         .list('', {
+           sortBy: { column: 'created_at', order: 'desc' },
+         });
 
-      // ২. ইউজারের রোলের জন্য মেটাডাটা চেক
-      const userRole = user.user_metadata?.role || 'user';
-
-      // ৩. এডমিন হলে মূল রুট থেকে সব ফাইল ফেচ করবে, সাধারণ ইউজার হলে শুধু নিজের ফোল্ডার/আইডি অনুযায়ী
-      const pathFolder = userRole === 'admin' ? '' : user.id;
-
-      const { data, error } = await supabase.storage.from(MEDIA_BUCKET).list(pathFolder, {
-        sortBy: { column: 'created_at', order: 'desc' },
-      });
-
-      if (error) {
-        throw new Error(error.message);
-      }
-
-      return data as FileObject[];
-    },
-  });
-}
+       if (error) throw new Error(error.message);
+       return data as FileObject[];
+     },
+     refetchInterval: 2000,
+   });
+ }
 
 export function useDeleteMedia() {
   const queryClient = useQueryClient();
